@@ -9,6 +9,9 @@ set_defaults() {
 	PYNAB=$(sed -nE -e 's|WorkingDirectory=(.+)|\1|p' ${nabd_service} 2>/dev/null)
 
 	REBUILD=""
+	# Drivers building on kernels 6.12 (Bookworm) and 6.18 (Trixie)
+	DRIVER_REPOSITORY_OWNER="Wulfaz"
+	DRIVER_BRANCH="kernel-6.18"
 
 	if [ -t 1 ]
 	then
@@ -76,7 +79,7 @@ build_driver() {
 	/bin/echo -e "\n${BLUE}${driver_type} driver...${STD}"
 	cd ${ROOT}
 	if [ ! -d "${driver}" ]; then
-		cmd="/usr/bin/git clone https://github.com/pguyot/${driver}" ; /bin/echo "${BOLD}${cmd}${STD}"
+		cmd="/usr/bin/git clone -b ${DRIVER_BRANCH} https://github.com/${DRIVER_REPOSITORY_OWNER}/${driver}" ; /bin/echo "${BOLD}${cmd}${STD}"
 		eval $cmd
 	fi
 	if [ -d "${driver}" ]; then
