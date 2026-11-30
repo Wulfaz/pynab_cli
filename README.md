@@ -1,4 +1,6 @@
-# [pynab_cli](https://github.com/f-laurens/pynab_cli/archive/release.zip)
+# [pynab_cli](https://github.com/Wulfaz/pynab_cli/archive/release.zip)
+
+This fork of [f-laurens/pynab_cli](https://github.com/f-laurens/pynab_cli) ships with the [Wulfaz/pynab](https://github.com/Wulfaz/pynab) images for DietPi Bookworm and Trixie. It rebuilds the kernel drivers from their Wulfaz forks (branch `kernel-6.18`), which build on kernels 6.12 and 6.18.
 
 A collection of small command line tools for [Pynab](https://github.com/nabaztag2018/pynab)-running Nabaztag rabbits that have been revived using the [Raspberry Pi Zero W](https://www.raspberrypi.org/products/raspberry-pi-zero-w)-powered [Tag:tag:tag](https://www.tagtagtag.fr/index_eng.html) card.
 
